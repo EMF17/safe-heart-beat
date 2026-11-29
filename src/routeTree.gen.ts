@@ -25,6 +25,7 @@ import { Route as AppHistoryRouteImport } from './routes/_app.history'
 import { Route as AppSafetyPlanRouteImport } from './routes/_app.safety-plan'
 import { Route as AppSettingsRouteImport } from './routes/_app.settings'
 import { Route as ApiContactConfirmRouteImport } from './routes/api/contact-confirm'
+import { Route as ApiInfoCardRouteImport } from './routes/api/info-card'
 import { Route as ApiOwnerReminderRouteImport } from './routes/api/owner-reminder'
 import { Route as ApiSendAlertRouteImport } from './routes/api/send-alert'
 import { Route as ApiPublicCheckinLinkRouteImport } from './routes/api/public/checkin-link'
@@ -118,6 +119,11 @@ const ApiContactConfirmRoute = ApiContactConfirmRouteImport.update({
   path: '/api/contact-confirm',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiInfoCardRoute = ApiInfoCardRouteImport.update({
+  id: '/api/info-card',
+  path: '/api/info-card',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiOwnerReminderRoute = ApiOwnerReminderRouteImport.update({
   id: '/api/owner-reminder',
   path: '/api/owner-reminder',
@@ -202,6 +208,7 @@ export interface FileRoutesByFullPath {
   '/safety-plan': typeof AppSafetyPlanRoute
   '/settings': typeof AppSettingsRoute
   '/api/contact-confirm': typeof ApiContactConfirmRoute
+  '/api/info-card': typeof ApiInfoCardRoute
   '/api/owner-reminder': typeof ApiOwnerReminderRoute
   '/api/send-alert': typeof ApiSendAlertRoute
   '/api/public/checkin-link': typeof ApiPublicCheckinLinkRoute
@@ -232,6 +239,7 @@ export interface FileRoutesByTo {
   '/safety-plan': typeof AppSafetyPlanRoute
   '/settings': typeof AppSettingsRoute
   '/api/contact-confirm': typeof ApiContactConfirmRoute
+  '/api/info-card': typeof ApiInfoCardRoute
   '/api/owner-reminder': typeof ApiOwnerReminderRoute
   '/api/send-alert': typeof ApiSendAlertRoute
   '/api/public/checkin-link': typeof ApiPublicCheckinLinkRoute
@@ -264,6 +272,7 @@ export interface FileRoutesById {
   '/_app/safety-plan': typeof AppSafetyPlanRoute
   '/_app/settings': typeof AppSettingsRoute
   '/api/contact-confirm': typeof ApiContactConfirmRoute
+  '/api/info-card': typeof ApiInfoCardRoute
   '/api/owner-reminder': typeof ApiOwnerReminderRoute
   '/api/send-alert': typeof ApiSendAlertRoute
   '/api/public/checkin-link': typeof ApiPublicCheckinLinkRoute
@@ -296,6 +305,7 @@ export interface FileRouteTypes {
     | '/safety-plan'
     | '/settings'
     | '/api/contact-confirm'
+    | '/api/info-card'
     | '/api/owner-reminder'
     | '/api/send-alert'
     | '/api/public/checkin-link'
@@ -326,6 +336,7 @@ export interface FileRouteTypes {
     | '/safety-plan'
     | '/settings'
     | '/api/contact-confirm'
+    | '/api/info-card'
     | '/api/owner-reminder'
     | '/api/send-alert'
     | '/api/public/checkin-link'
@@ -357,6 +368,7 @@ export interface FileRouteTypes {
     | '/_app/safety-plan'
     | '/_app/settings'
     | '/api/contact-confirm'
+    | '/api/info-card'
     | '/api/owner-reminder'
     | '/api/send-alert'
     | '/api/public/checkin-link'
@@ -383,6 +395,7 @@ export interface RootRouteChildren {
   TermsRoute: typeof TermsRoute
   ZhHkRoute: typeof ZhHkRoute
   ApiContactConfirmRoute: typeof ApiContactConfirmRoute
+  ApiInfoCardRoute: typeof ApiInfoCardRoute
   ApiOwnerReminderRoute: typeof ApiOwnerReminderRoute
   ApiSendAlertRoute: typeof ApiSendAlertRoute
   ApiPublicCheckinLinkRoute: typeof ApiPublicCheckinLinkRoute
@@ -512,6 +525,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiContactConfirmRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/info-card': {
+      id: '/api/info-card'
+      path: '/api/info-card'
+      fullPath: '/api/info-card'
+      preLoaderRoute: typeof ApiInfoCardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/owner-reminder': {
       id: '/api/owner-reminder'
       path: '/api/owner-reminder'
@@ -637,6 +657,7 @@ const rootRouteChildren: RootRouteChildren = {
   TermsRoute: TermsRoute,
   ZhHkRoute: ZhHkRoute,
   ApiContactConfirmRoute: ApiContactConfirmRoute,
+  ApiInfoCardRoute: ApiInfoCardRoute,
   ApiOwnerReminderRoute: ApiOwnerReminderRoute,
   ApiSendAlertRoute: ApiSendAlertRoute,
   ApiPublicCheckinLinkRoute: ApiPublicCheckinLinkRoute,

@@ -1,0 +1,1 @@
+ALTER TABLE public.pulse_accounts ADD COLUMN IF NOT EXISTS info_card jsonb, ADD COLUMN IF NOT EXISTS info_card_consent_at timestamptz;

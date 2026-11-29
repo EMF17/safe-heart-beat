@@ -6,6 +6,7 @@ import { usePreferences, SUPPORTED_INTERVALS, formatPauseDate, type IntervalHour
 import { SyncCodeCard } from "@/components/SyncCodeCard";
 import { TestAlertPanel } from "@/components/TestAlertPanel";
 import { OwnerReminderCard } from "@/components/OwnerReminderCard";
+import { InfoCardEditor } from "@/components/InfoCardEditor";
 import { Button } from "@/components/ui/button";
 import { useServerFn } from "@tanstack/react-start";
 import { deleteSyncAccount } from "@/lib/sync.functions";
@@ -199,6 +200,7 @@ function SettingsPage() {
               <p className="text-sm text-muted-foreground">No contact saved</p>
             )}
             <OwnerReminderCard />
+            <InfoCardEditor />
             <TestAlertPanel />
           </div>
         </section>

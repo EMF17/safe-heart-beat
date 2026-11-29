@@ -99,6 +99,13 @@
       "when": 1795792541740,
       "tag": "0013_six_month_inactivity_cleanup",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1795964117217,
+      "tag": "0014_contact_info_card",
+      "breakpoints": true
     }
   ]
 }

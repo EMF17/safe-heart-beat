@@ -73,6 +73,10 @@ function PrivacyPolicyPage() {
             </li>
             <li className="flex gap-2">
               <span className="shrink-0">·</span>
+              <span><strong>Optional info card:</strong> If you choose, you can add a spare-key location, medicines, pet needs or other notes for your contact. These may include health information, so we store them only after you tick an explicit consent box (GDPR Articles 6(1)(a) and 9(2)(a)). They are emailed to your confirmed contact only in a real missed-check-in alert, never in test alerts. Remove them in Settings at any time; deleting your data also deletes them.</span>
+            </li>
+            <li className="flex gap-2">
+              <span className="shrink-0">·</span>
               <span><strong>Recovery credentials (optional):</strong> A Sync Code or passkey lets another device retrieve your existing online safety record; it does not enable online storage or monitoring. Only a one-way fingerprint of the code is stored on our servers. Every code expires: you choose 1 hour, 24 hours, 7 days or 30 days. Repeated wrong guesses are temporarily blocked. Expired codes cannot restore data; expiry does not delete the safety record or stop server-side monitoring. Passkey recovery stores public credential information, not your private passkey.</span>
             </li>
           </ul>

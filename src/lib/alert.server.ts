@@ -16,7 +16,7 @@ export async function sendAccountAlert(
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
           const { data: account, error: accErr } = await supabaseAdmin
             .from("pulse_accounts")
-            .select("contact_email, contact_name, contact_phone, last_checkin, created_at, country_code, contact_confirmed_email")
+            .select("contact_email, contact_name, contact_phone, last_checkin, created_at, country_code, contact_confirmed_email, info_card, info_card_consent_at")
             .eq("id", accountId)
             .single();
           if (accErr || !account) {
@@ -131,6 +131,17 @@ export async function sendAccountAlert(
     </div>`;
           }
 
+
+          const { infoCardLines } = await import("@/lib/info-card");
+          const info = infoCardLines(account.info_card, type, account.info_card_consent_at);
+          if (info.length) {
+            emergencyText += `\n\nWhat ${name} wanted you to know:\n` + info.map((l) => `  ${l.label}: ${l.value}`).join("\n");
+            emergencyHtml += `
+    <div style="margin:20px 0;padding:16px 18px;background:#fbf8f1;border:1px solid #ece3cf;border-radius:10px">
+      <p style="margin:0 0 8px;font-size:14px;font-weight:600">What ${escapeHtml(name)} wanted you to know</p>
+      ${info.map((l) => `<p style="margin:4px 0;font-size:14px"><strong>${escapeHtml(l.label)}:</strong> ${escapeHtml(l.value)}</p>`).join("")}
+    </div>`;
+          }
 
           const footerText =
             "\n\nNo location tracking. No automatic 911. This is an automated safety alert from Pulse." +

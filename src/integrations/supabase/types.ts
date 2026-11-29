@@ -115,6 +115,8 @@ export type Database = {
           country_code: string | null
           created_at: string
           id: string
+          info_card: Json | null
+          info_card_consent_at: string | null
           interval_ms: number
           last_checkin: string | null
           owner_confirm_sent_at: string | null
@@ -140,6 +142,8 @@ export type Database = {
           country_code?: string | null
           created_at?: string
           id?: string
+          info_card?: Json | null
+          info_card_consent_at?: string | null
           interval_ms?: number
           last_checkin?: string | null
           owner_confirm_sent_at?: string | null
@@ -165,6 +169,8 @@ export type Database = {
           country_code?: string | null
           created_at?: string
           id?: string
+          info_card?: Json | null
+          info_card_consent_at?: string | null
           interval_ms?: number
           last_checkin?: string | null
           owner_confirm_sent_at?: string | null

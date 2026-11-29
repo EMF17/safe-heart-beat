@@ -26,5 +26,5 @@
 - [ ] Second safety contact (user chose later)
 - [x] Home-screen install tip after setup, with iPhone steps (awaits publication)
 - [ ] Daily check-in email with one-tap "I'm OK" link (next)
-- [ ] Info card for the contact: opt-in key location, medicines, pet needs (waiting on user answer)
+- [x] Info card for the contact, only in real missed-check-in alerts, with explicit consent (awaits publication)
 - [ ] Caregiver mode: "watch over a parent" (waiting on user answer)
