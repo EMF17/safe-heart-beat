@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { HomeTourDemo } from "@/components/HomeTourDemo";
 import { Button } from "@/components/ui/button";
+import { AlertPreview } from "@/components/AlertPreview";
 import { CompetitorComparison } from "@/components/CompetitorComparison";
 
 export const Route = createFileRoute("/")({
@@ -131,27 +132,19 @@ function Hero({ returning }: { returning: boolean }) {
         </span>
 
         <h1 className="mt-6 font-display text-4xl sm:text-5xl md:text-6xl font-semibold leading-[1.05] tracking-tight max-w-3xl mx-auto">
-          Pulse Safety Check-in
-          <span className="block text-primary">for people living alone.</span>
+          Miss two check-ins,
+          <span className="block text-primary">and someone who cares finds out.</span>
         </h1>
 
         <p className="mt-6 text-base md:text-lg text-muted-foreground max-w-xl mx-auto leading-relaxed">
-          A two-second “I’m OK” for people who live alone. Miss two check-ins
-          and Pulse emails someone who cares, asking them to check on you.
+          Pulse Safety Check-in is a two-second “I’m OK” for people who live alone. Our
+          server checks every hour and emails your contact, even if your phone is off.
         </p>
 
-        <p className="mt-5 text-base text-foreground max-w-xl mx-auto leading-relaxed">
-          <strong>How alerts work:</strong> your check-ins are saved on our server, which
-          checks every hour for missed check-ins and emails your contact, even if your
-          phone is off or Pulse is closed. A check-in made offline only counts once
-          your phone reconnects. Email delivery can't be guaranteed, and Pulse is not
-          an emergency service, so don't make it your only safety arrangement.
+        <p className="mt-4 text-sm text-muted-foreground max-w-xl mx-auto">
+          Not an emergency service, and email delivery can't be guaranteed.{" "}
+          <Link to="/how-alerts-work" className="font-medium text-primary hover:underline">How alerts work</Link>
         </p>
-        <div className="mt-4 flex flex-wrap justify-center gap-2">
-          <Button asChild variant="link"><Link to="/how-alerts-work">How alerts work</Link></Button>
-          <Button asChild variant="link"><Link to="/status">Alert status</Link></Button>
-          <Button asChild variant="outline"><Link to="/how-alerts-work" hash="test-alert"><Mail />Test an alert</Link></Button>
-        </div>
 
         <div className="mt-9 flex flex-col sm:flex-row gap-3 justify-center items-center">
           <Link
@@ -170,9 +163,10 @@ function Hero({ returning }: { returning: boolean }) {
         </div>
 
         <p className="mt-5 text-xs text-muted-foreground">
-          Takes about 60 seconds to set up. Visits counted without cookies. Saving a contact
-          creates an online safety record required for alerts; recovery on another device is optional.
+          Takes about 60 seconds to set up.
         </p>
+
+        <AlertPreview />
 
         <HomeTourDemo />
       </div>
@@ -381,6 +375,24 @@ function Faq() {
   );
 }
 
+const PRIVACY_POINTS = [
+  {
+    title: "What's stored",
+    summary: "Saving a contact creates an online safety record. It's required for alerts, not an optional backup.",
+    more: "The record holds your contact's name and email, your optional name, your latest check-in time, up to 500 check-ins, your check-in interval, pause dates and region code. These are personal data, even under a random record ID. A copy is also kept on your device. Sync Codes and passkeys are optional ways to restore this record on a new phone. Pulse does not use GPS or read your address book, and counts visits without cookies.",
+  },
+  {
+    title: "Who sees it",
+    summary: "Only your confirmed contact, and only Pulse's fixed alert message.",
+    more: "Alert emails are sent through Resend to the confirmed contact saved in your record. The optional checklist sends your description and region to Lovable AI only with your explicit consent. QR scanning stays on your device; no camera images are saved.",
+  },
+  {
+    title: "How to delete it",
+    summary: "Delete your safety record any time in Settings. Records with no check-in for six months are deleted automatically.",
+    more: "Deleting removes your online safety record, check-in history and alert records, then clears the copy on your device.",
+  },
+];
+
 function PrivacySection() {
   return (
     <section className="border-y border-border/50 bg-card/40">
@@ -391,21 +403,21 @@ function PrivacySection() {
         <h2 className="mt-5 font-display text-3xl md:text-4xl font-semibold tracking-tight">
           A safety app shouldn’t watch you
         </h2>
-        <p className="mt-4 text-muted-foreground leading-relaxed">
-          Pulse counts visits without cookies or identifying you, and does not use GPS or read your address
-          book. Saving a contact creates an online safety record containing their
-          name, email and optional phone number, your optional name, latest check-in
-          time, up to 500 check-ins, check-in interval, pause dates and region code.
-          These are personal data, not anonymous data, even under a random record ID.
-          Online storage is required for server-side alerts and happens before any
-          alert, whether or not you enable recovery. A copy is also kept on your device.
-          Sync Codes and passkeys are optional ways to restore this existing record,
-          not switches for online storage. You can delete the safety record in Settings.
-          Alert emails are sent through Resend to the confirmed contact saved in your
-          record, using Pulse's fixed message. The optional checklist sends your
-          description and region to Lovable AI only with your explicit consent.
-          QR scanning stays on your device; no camera images are saved.
-        </p>
+        <ul className="mt-8 space-y-3 text-left">
+          {PRIVACY_POINTS.map((p) => (
+            <li key={p.title} className="rounded-2xl border border-border/60 bg-card p-5">
+              <p className="font-medium">{p.title}</p>
+              <p className="mt-1 text-sm text-muted-foreground leading-relaxed">{p.summary}</p>
+              <details className="group mt-2">
+                <summary className="cursor-pointer list-none text-sm font-medium text-primary inline-flex items-center gap-1">
+                  Read more
+                  <ChevronRight className="w-4 h-4 transition group-open:rotate-90" />
+                </summary>
+                <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{p.more}</p>
+              </details>
+            </li>
+          ))}
+        </ul>
         <Link
           to="/privacy-policy"
           className="mt-7 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
