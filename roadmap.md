@@ -27,4 +27,4 @@
 - [x] Home-screen install tip after setup, with iPhone steps (awaits publication)
 - [ ] Daily check-in email with one-tap "I'm OK" link (next)
 - [x] Info card for the contact, only in real missed-check-in alerts, with explicit consent (awaits publication)
-- [ ] Caregiver mode: "watch over a parent" (waiting on user answer)
+- [x] Caregiver mode: "For a parent" setup on the parent's phone, child becomes the contact (awaits publication)

@@ -127,6 +127,7 @@ function Onboarding({
   const [email, setEmail] = useState(initial?.email ?? "");
   const [error, setError] = useState<string | null>(null);
   const [restoring, setRestoring] = useState(false);
+  const [forParent, setForParent] = useState(false);
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -185,22 +186,34 @@ function Onboarding({
             </button>
           )}
 
+          {!onCancel && (
+            <div role="radiogroup" aria-label="Who is this for?" className="mb-4 grid grid-cols-2 gap-2 rounded-full border border-border bg-background/60 p-1 text-sm font-medium">
+              {[{ v: false, l: "For me" }, { v: true, l: "For a parent" }].map((o) => (
+                <button key={o.l} type="button" role="radio" aria-checked={forParent === o.v} onClick={() => setForParent(o.v)}
+                  className={`h-9 rounded-full transition ${forParent === o.v ? "bg-primary text-primary-foreground" : "text-muted-foreground"}`}>{o.l}</button>
+              ))}
+            </div>
+          )}
+          {forParent && (
+            <p className="mb-4 text-sm leading-relaxed text-muted-foreground">Set this up on your parent's phone. You become their contact, and they just tap "I'm OK". We'll email you a link to confirm, so open it on your own phone.</p>
+          )}
+
           <form onSubmit={submit} className="space-y-5 bg-card/70 backdrop-blur-sm border border-border/60 rounded-3xl p-6 shadow-[var(--shadow-soft)]">
-            <Field label="Your name (optional)" hint="Shown in the alert email">
+            <Field label={forParent ? "Your parent's name" : "Your name (optional)"} hint="Shown in the alert email">
               <input
                 type="text" value={userName} onChange={e => setUserName(e.target.value)}
-                placeholder="e.g. Alex"
+                placeholder={forParent ? "e.g. Mum" : "e.g. Alex"}
                 className="w-full bg-transparent border-b border-input px-0 py-2 text-base focus:outline-none focus:border-primary transition-colors"
               />
             </Field>
-            <Field label="Emergency contact name" hint="A trusted friend or family member">
+            <Field label={forParent ? "Your name" : "Emergency contact name"} hint={forParent ? "You'll get the alert if they miss two check-ins" : "A trusted friend or family member"}>
               <input
                 type="text" value={name} onChange={e => setName(e.target.value)}
                 placeholder="e.g. Sam"
                 className="w-full bg-transparent border-b border-input px-0 py-2 text-base focus:outline-none focus:border-primary transition-colors"
               />
             </Field>
-            <Field label="Emergency contact email" hint="They must confirm before any alerts can be sent">
+            <Field label={forParent ? "Your email" : "Emergency contact email"} hint={forParent ? "You must confirm it before any alerts can be sent" : "They must confirm before any alerts can be sent"}>
               <input
                 type="email" required value={email} onChange={e => setEmail(e.target.value)}
                 placeholder="contact@example.com"
@@ -215,7 +228,7 @@ function Onboarding({
                 type="submit"
                 className="w-full h-12 rounded-full bg-primary text-primary-foreground font-medium shadow-[var(--shadow-soft)] hover:bg-primary/90 active:scale-[0.98] transition"
               >
-                {onCancel ? "Save" : "Save contact"}
+                {onCancel ? "Save" : forParent ? "Start watching over them" : "Save contact"}
               </Button>
             </div>
           </form>
