@@ -73,6 +73,7 @@ function LandingPage() {
       <SiteHeader returning={returning} />
       <main>
         <Hero returning={returning} />
+        <Honesty />
         <HowItWorks />
         <Features />
         <Comparison />
@@ -169,6 +170,40 @@ function Hero({ returning }: { returning: boolean }) {
         <AlertPreview />
 
         <HomeTourDemo />
+      </div>
+    </section>
+  );
+}
+
+function Honesty() {
+  const items = [
+    { title: "Where it can fail", body: "Our checks run hourly, emails can land in spam or bounce, and a contact who hasn't confirmed gets nothing. We list every known gap.", to: "/how-alerts-work" as const, label: "Read the limits" },
+    { title: "Is it working right now?", body: "The status page shows when the last check for missed check-ins ran, in minutes, not a green tick.", to: "/status" as const, label: "See live status" },
+    { title: "Try it before you trust it", body: "Send your contact a test alert and see exactly what they'd receive.", to: "/how-alerts-work" as const, label: "Send a test alert", hash: "test-alert" },
+  ];
+  return (
+    <section className="border-t border-border/50">
+      <div className="max-w-5xl mx-auto px-5 py-20 md:py-24">
+        <div className="text-center max-w-2xl mx-auto">
+          <h2 className="font-display text-3xl md:text-4xl font-semibold tracking-tight">
+            The safety app that tells you exactly when it can fail.
+          </h2>
+          <p className="mt-4 text-muted-foreground">
+            Most safety apps promise you're always covered. We'd rather show you how Pulse works, where it can let you down, and how to check it yourself.
+          </p>
+        </div>
+        <div className="mt-12 grid gap-4 md:grid-cols-3">
+          {items.map((i) => (
+            <div key={i.title} className="rounded-3xl border border-border/60 bg-card p-6 shadow-[var(--shadow-soft)]">
+              <h3 className="font-medium">{i.title}</h3>
+              <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{i.body}</p>
+              <Link to={i.to} hash={i.hash} className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">
+                {i.label}
+                <ChevronRight className="w-4 h-4" />
+              </Link>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
