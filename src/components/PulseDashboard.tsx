@@ -3,6 +3,7 @@ import { Check, Clock } from "lucide-react";
 import { usePulse, type Contact } from "@/lib/pulse";
 import { Button } from "@/components/ui/button";
 import { ContactProtectionNotice } from "@/components/ContactProtectionNotice";
+import { InstallPrompt } from "@/components/InstallPrompt";
 
 function formatCheckInTime(timestamp: number) {
   return new Date(timestamp).toLocaleString(undefined, {
@@ -58,6 +59,7 @@ export function PulseDashboard() {
       </header>
 
       <ContactProtectionNotice token={p.syncToken} email={p.contact.email} name={p.contact.name} />
+      <InstallPrompt />
 
       <Button
         onClick={handleCheckIn}

@@ -24,3 +24,7 @@
 - [x] AI safety-preparedness checklist (living situation + region → personalized list)
 - [x] "Are you OK?" grace email to the user after the first missed window, with one-tap check-in link (awaits publication)
 - [ ] Second safety contact (user chose later)
+- [x] Home-screen install tip after setup, with iPhone steps (awaits publication)
+- [ ] Daily check-in email with one-tap "I'm OK" link (next)
+- [ ] Info card for the contact: opt-in key location, medicines, pet needs (waiting on user answer)
+- [ ] Caregiver mode: "watch over a parent" (waiting on user answer)
