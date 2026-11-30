@@ -20,7 +20,7 @@ export const Route = createFileRoute("/_app/history")({
       { property: "og:title", content: "Safety Check-in History — Pulse" },
       {
         property: "og:description",
-        content: "Every Pulse check-in you've logged, with streaks and totals at a glance.",
+        content: "Every Pulse check-in you've logged, with your streaks and totals.",
       },
       { property: "og:url", content: "https://pulse-checkin.app/history" },
     ],

@@ -29,3 +29,4 @@
 - [ ] Daily check-in email with one-tap "I'm OK" link (next)
 - [x] Info card for the contact, only in real missed-check-in alerts, with explicit consent (awaits publication)
 - [x] Caregiver mode: "For a parent" setup on the parent's phone, child becomes the contact (awaits publication)
+- [x] Rewrite wording on all pages so it sounds natural and human

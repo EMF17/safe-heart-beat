@@ -78,10 +78,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
 
       { title: "Pulse" },
-      { name: "description", content: "A quiet safety net for people who live alone." },
+      { name: "description", content: "A daily check-in for people who live alone." },
       { name: "author", content: "Pulse" },
       { property: "og:title", content: "Pulse" },
-      { property: "og:description", content: "A quiet safety net for people who live alone." },
+      { property: "og:description", content: "A daily check-in for people who live alone." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       

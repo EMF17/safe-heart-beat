@@ -377,7 +377,7 @@ function EmergencyNumbersPage() {
 
         {/* Footer note */}
         <p className="text-[11px] text-muted-foreground text-center leading-relaxed px-4">
-          {COUNTRY_COUNT} countries covered. Emergency numbers are stored locally on your device and work offline — no data is sent anywhere.
+          {COUNTRY_COUNT} countries covered. Emergency numbers are stored locally on your device and work offline. Nothing is sent anywhere.
         </p>
       </div>
 

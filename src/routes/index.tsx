@@ -489,7 +489,7 @@ function SiteFooter() {
   return (
     <footer className="border-t border-border/50">
       <div className="max-w-5xl mx-auto px-5 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
-        <p>© {new Date().getFullYear()} Pulse · Your quiet safety net</p>
+        <p>© {new Date().getFullYear()} Pulse · A daily check-in for people who live alone</p>
         <nav className="flex flex-wrap items-center justify-center gap-5">
           <Link to="/how-alerts-work" className="hover:text-foreground">How alerts work</Link>
           <Link to="/status" className="hover:text-foreground">Alert status</Link>

@@ -38,7 +38,7 @@ function PrivacyPolicyPage() {
         <section className="mb-8">
           <h2 className="text-lg font-bold mb-3">Overview</h2>
           <p className="text-sm text-white/80 leading-relaxed">
-            Pulse is a safety check-in app designed to email an emergency contact if you miss your check-ins. There is no account sign-up or password. Visits are counted anonymously without cookies. Saving a contact creates an online safety record containing personal data, including contact details, check-ins and alert settings. This online storage is required for server-side alerts, happens before any alert and does not depend on enabling a Sync Code or passkey. A copy is also kept on your device. Recovery on another device is optional; online storage for alerts is not. The optional AI checklist sends your description and region for processing only with your explicit consent. Email delivery is not guaranteed.
+            Pulse is a safety check-in app that emails an emergency contact if you miss your check-ins. There is no account sign-up or password. Visits are counted anonymously without cookies. Saving a contact creates an online safety record containing personal data, including contact details, check-ins and alert settings. This online storage is required for server-side alerts, happens before any alert and does not depend on enabling a Sync Code or passkey. A copy is also kept on your device. Recovery on another device is optional; online storage for alerts is not. The optional AI checklist sends your description and region for processing only with your explicit consent. Email delivery is not guaranteed.
           </p>
         </section>
 

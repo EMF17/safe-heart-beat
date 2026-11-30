@@ -88,7 +88,7 @@ export function TestAlertPanel() {
       <p className="text-sm">Test recipient: <strong className="break-all">{review.email}</strong></p>
       {review.bounced && <p role="alert" className="font-semibold text-destructive">Your contact’s email bounced. Check their address before relying on alerts.</p>}
       {!review.confirmed ? <div className="space-y-3">
-        <p className="text-sm leading-relaxed"><strong>Your contact hasn't confirmed yet.</strong> Pulse sends no alerts — test or real — until they agree. You can request another confirmation email, at most once per address every 24 hours.</p>
+        <p className="text-sm leading-relaxed"><strong>Your contact hasn't confirmed yet.</strong> Pulse won't send them any alerts, test or real, until they agree. You can request another confirmation email, at most once per address every 24 hours.</p>
         {review.requestSentAt && <p className="text-sm text-muted-foreground">Last request sent {new Date(review.requestSentAt).toLocaleString()}.</p>}
         <div className="flex flex-wrap gap-2">
           <Button onClick={requestConfirmation} disabled={busy} className="min-h-11 whitespace-normal">{busy ? <LoaderCircle className="animate-spin" /> : <Mail />}{busy ? "Sending…" : review.requestSentAt ? "Resend confirmation" : "Send confirmation email"}</Button>

@@ -8,24 +8,24 @@ export function WhatsNewScreen({ onDismiss }: WhatsNewScreenProps) {
   const features = [
     {
       icon: <Clock className="w-5 h-5" />,
-      title: "Choose Your Rhythm",
-      body: "Pick a check-in interval that suits your life: every 24, 48, or 72 hours.",
+      title: "Pick how often",
+      body: "Check in every 24, 48 or 72 hours.",
     },
     {
       icon: <PauseCircle className="w-5 h-5" />,
-      title: "Pause When You Need To",
-      body: "Going on vacation or just need a break? Pause check-ins temporarily. No alerts, no pressure.",
+      title: "Pause it",
+      body: "Away somewhere? Pause check-ins and nobody gets an alert while you're gone.",
     },
     {
       icon: <Bell className="w-5 h-5" />,
-      title: "Gentle Reminders",
-      body: "Optional notifications that nudge you 12 hours before an alert would be sent, so you never miss a check-in by accident.",
+      title: "Reminders",
+      body: "If you want, your phone reminds you 12 hours before you're due.",
     },
   ];
 
   return (
-    <div className="fixed inset-0 z-50 bg-background flex flex-col items-center justify-center px-6 py-8">
-      <div className="max-w-sm w-full">
+    <div className="fixed inset-0 z-50 bg-background overflow-y-auto overscroll-contain flex flex-col items-center px-6 py-8 safe-area-pt">
+      <div className="max-w-sm w-full my-auto">
         {/* Header */}
         <div className="text-center mb-8">
           <div className="relative inline-flex mb-4">
@@ -33,7 +33,7 @@ export function WhatsNewScreen({ onDismiss }: WhatsNewScreenProps) {
             <span className="relative inline-flex h-3 w-3 rounded-full bg-primary" />
           </div>
           <h1 className="font-display text-3xl md:text-4xl font-semibold mb-2 leading-tight">
-            Your Safety Net, Upgraded
+            What's new in Pulse
           </h1>
           <p className="text-muted-foreground text-sm md:text-base">
             Pulse now gives you more flexibility while staying quiet and private.
@@ -63,7 +63,7 @@ export function WhatsNewScreen({ onDismiss }: WhatsNewScreenProps) {
 
         {/* Privacy note */}
         <p className="text-xs text-muted-foreground text-center mb-6 leading-relaxed">
-          Everything stays private. No accounts. No cookies. Just you and your safety net.
+          There's no account to make, and we don't use cookies.
         </p>
 
         {/* CTA */}

@@ -170,10 +170,10 @@ function Onboarding({
             {onCancel ? "Emergency contact" : "Welcome to Pulse"}
           </p>
           <h1 className="font-display text-3xl md:text-4xl font-semibold mb-3 leading-tight">
-            Your quiet safety net.
+            A check-in for people who live alone.
           </h1>
           <p className="text-muted-foreground mb-6 leading-relaxed">
-            Tell us who to reach if you miss two check-ins. No accounts, no cookies — your contact and check-ins are saved online so we can alert them even if your phone is off.
+            Tell us who to reach if you miss two check-ins. You don't need an account. We save your contact and check-ins online so we can email them even if your phone is off.
           </p>
 
           {!onCancel && webAuthnSupported && (

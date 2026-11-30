@@ -235,7 +235,7 @@ export function HomeTourDemo() {
                 <div className="rounded-2xl border border-warning/40 bg-warning/10 px-4 py-3 text-sm text-warning-foreground">
                   <p className="font-medium">After 48 hours</p>
                   <p className="mt-1 text-xs opacity-80">
-                    A gentle reminder on your phone. Nobody else is contacted.
+                    A reminder on your phone. Nobody else is contacted.
                   </p>
                 </div>
                 <div className="rounded-2xl border border-border/60 bg-background/60 px-4 py-3">

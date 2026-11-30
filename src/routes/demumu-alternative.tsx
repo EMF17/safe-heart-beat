@@ -60,7 +60,7 @@ function Page() {
         </section>
 
         <section>
-          <h2 className="font-display text-2xl font-semibold">Who Pulse is for — and who it isn’t</h2>
+          <h2 className="font-display text-2xl font-semibold">Who Pulse is for, and who it isn’t</h2>
           <CompetitorComparison />
         </section>
 
@@ -76,7 +76,7 @@ function Page() {
 
         <div className="text-center pt-4">
           <Link to="/app" className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-primary text-primary-foreground font-medium">
-            Set up my safety net <ChevronRight className="w-4 h-4" />
+            Set up Pulse <ChevronRight className="w-4 h-4" />
           </Link>
         </div>
       </main>

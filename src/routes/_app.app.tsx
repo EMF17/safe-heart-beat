@@ -78,17 +78,17 @@ function OnboardingScreen({ onDismiss }: { onDismiss: () => void }) {
     {
       icon: <Hand className="w-6 h-6" />,
       title: "Tap the green button",
-      body: "Once every 48 hours by default (or 24 or 72). It takes two seconds and keeps your safety net armed.",
+      body: "Once every 48 hours by default (or 24 or 72). Tap it and you're checked in.",
     },
     {
       icon: <Mail className="w-6 h-6" />,
       title: "Add an emergency contact",
-      body: "A trusted friend or family member who should know if something's wrong.",
+      body: "Someone you trust who'd want to know if something's wrong.",
     },
     {
       icon: <ShieldCheck className="w-6 h-6" />,
       title: "We only email if needed",
-      body: "If you miss two check-ins in a row (96 hours on the default rhythm), we send one alert. That's it.",
+      body: "If you miss two check-ins in a row (96 hours on the default rhythm), we email your contact once.",
     },
   ];
 
@@ -105,7 +105,7 @@ function OnboardingScreen({ onDismiss }: { onDismiss: () => void }) {
             Welcome to Pulse
           </h1>
           <p className="text-muted-foreground text-sm md:text-base">
-            Your quiet safety net.
+            A check-in for people who live alone.
           </p>
         </div>
 

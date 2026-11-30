@@ -217,9 +217,9 @@ function SettingsPage() {
               const label =
                 h === 24 ? "Every 24 hours" : h === 48 ? "Every 48 hours" : "Every 72 hours";
               const hint =
-                h === 24 ? "For daily peace of mind"
-                : h === 48 ? "Balanced — recommended"
-                : "For travelers and independents";
+                h === 24 ? "If you want a daily check"
+                : h === 48 ? "Most people pick this"
+                : "If you're often away";
               return (
                 <button
                   key={h}
@@ -322,7 +322,7 @@ function SettingsPage() {
               <div className="flex-1 min-w-0">
                 <p className="font-medium text-sm">Remind me 12 hours before alert</p>
                 <p className="text-xs text-muted-foreground mt-0.5">
-                  A gentle local notification — nothing is sent to your contact.
+                  Only your phone gets this. Your contact isn't told.
                 </p>
               </div>
               <Switch
@@ -341,7 +341,7 @@ function SettingsPage() {
           >
             <p className="text-sm font-medium">Personal safety checklist</p>
             <p className="text-xs text-muted-foreground mt-0.5">
-              Describe how you live and where — get an AI-powered preparedness checklist.
+              Tell us how and where you live, and get a checklist of things to prepare.
             </p>
           </Link>
         </section>
