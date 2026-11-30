@@ -138,7 +138,7 @@ function Hero({ returning }: { returning: boolean }) {
         </h1>
 
         <p className="mt-6 text-base md:text-lg text-muted-foreground max-w-xl mx-auto leading-relaxed">
-          Pulse Safety Check-in is a two-second “I’m OK” for people who live alone. Our
+          Pulse is a daily “I’m OK” button for people who live alone. Our
           server checks every hour and emails your contact, even if your phone is off.
         </p>
 
@@ -152,7 +152,7 @@ function Hero({ returning }: { returning: boolean }) {
             to="/app"
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-13 px-8 py-3.5 rounded-full bg-primary text-primary-foreground font-medium shadow-[var(--shadow-pulse)] hover:bg-primary/90 active:scale-[0.98] transition"
           >
-            {returning ? "Open my check-in" : "Set up my safety net"}
+            {returning ? "Open my check-in" : "Set up Pulse"}
             <ChevronRight className="w-4 h-4" />
           </Link>
           <a
@@ -178,7 +178,7 @@ function Hero({ returning }: { returning: boolean }) {
 function Honesty() {
   const items = [
     { title: "Where it can fail", body: "Our checks run hourly, emails can land in spam or bounce, and a contact who hasn't confirmed gets nothing. We list every known gap.", to: "/how-alerts-work" as const, label: "Read the limits" },
-    { title: "Is it working right now?", body: "The status page shows when the last check for missed check-ins ran, in minutes, not a green tick.", to: "/status" as const, label: "See live status" },
+    { title: "Is it working right now?", body: "The status page shows when the last check for missed check-ins ran, in minutes.", to: "/status" as const, label: "See live status" },
     { title: "Try it before you trust it", body: "Send your contact a test alert and see exactly what they'd receive.", to: "/how-alerts-work" as const, label: "Send a test alert", hash: "test-alert" },
   ];
   return (
@@ -189,7 +189,7 @@ function Honesty() {
             The safety app that tells you exactly when it can fail.
           </h2>
           <p className="mt-4 text-muted-foreground">
-            Most safety apps promise you're always covered. We'd rather show you how Pulse works, where it can let you down, and how to check it yourself.
+            Here's how Pulse works, where it can let you down, and how to check it yourself.
           </p>
         </div>
         <div className="mt-12 grid gap-4 md:grid-cols-3">
@@ -214,12 +214,12 @@ function HowItWorks() {
     {
       icon: <Mail className="w-5 h-5" />,
       title: "Add one trusted contact",
-      body: "A friend, sibling, neighbour or parent. Just a name and an email — that is the whole setup.",
+      body: "A friend, sibling, neighbour or parent. You only need their name and email.",
     },
     {
       icon: <Hand className="w-5 h-5" />,
       title: "Tap once every 48 hours",
-      body: "One button says you're fine. Pick a 24, 48 or 72 hour rhythm to match how you actually live.",
+      body: "One button says you're fine. Pick a 24, 48 or 72 hour window.",
     },
     {
       icon: <ShieldCheck className="w-5 h-5" />,
@@ -236,7 +236,7 @@ function HowItWorks() {
             Three steps to your check-in routine.
           </h2>
           <p className="mt-4 text-muted-foreground">
-            No feeds, no pressure, no guilt — just a simple check-in routine.
+            Set up a contact, tap once a day or two, and Pulse does the rest.
             Missed check-ins are watched by our server, so your phone doesn't need to stay on.
           </p>
         </div>
@@ -269,7 +269,7 @@ function Features() {
   const features = [
     {
       icon: <Clock className="w-5 h-5" />,
-      title: "Your own rhythm",
+      title: "Choose your window",
       body: "Choose a 24, 48 or 72 hour window depending on how often you're in touch with people.",
     },
     {
@@ -279,8 +279,8 @@ function Features() {
     },
     {
       icon: <Bell className="w-5 h-5" />,
-      title: "Gentle reminders",
-      body: "A notification 12 hours and 4 hours before your window closes. Never a nag.",
+      title: "Reminders",
+      body: "A notification 12 hours and 4 hours before your window closes.",
     },
     {
       icon: <Globe2 className="w-5 h-5" />,
@@ -295,7 +295,7 @@ function Features() {
     {
       icon: <HeartPulse className="w-5 h-5" />,
       title: "Check-in history",
-      body: "See every check-in you've made, so you can spot your own patterns at a glance.",
+      body: "See every check-in you've made, in one list.",
     },
     {
       icon: <ShieldCheck className="w-5 h-5" />,
@@ -313,10 +313,10 @@ function Features() {
     <section className="max-w-5xl mx-auto px-5 py-20 md:py-24">
       <div className="text-center max-w-xl mx-auto">
         <h2 className="font-display text-3xl md:text-4xl font-semibold tracking-tight">
-          Built for real life, not perfect habits
+          Made for busy weeks and trips away
         </h2>
         <p className="mt-4 text-muted-foreground">
-          Life gets busy, plans change, you travel. Pulse bends around all of it.
+          Change your check-in window, pause it when you travel, and get a reminder before it runs out.
         </p>
       </div>
 
@@ -345,10 +345,10 @@ function Comparison() {
     <section className="max-w-4xl mx-auto px-5 py-20 md:py-24">
       <div className="text-center max-w-xl mx-auto">
         <h2 className="font-display text-3xl md:text-4xl font-semibold tracking-tight">
-          Who Pulse is for — and who it isn’t
+          Who Pulse is for, and who it isn’t
         </h2>
         <p className="mt-4 text-muted-foreground">
-          No check-in app suits everyone. Here’s what Pulse needs from you, and when you should choose something else.
+          Here’s what Pulse needs from you, and when something else would suit you better.
         </p>
       </div>
       <CompetitorComparison />
@@ -436,7 +436,7 @@ function PrivacySection() {
           <Lock className="w-5 h-5" />
         </div>
         <h2 className="mt-5 font-display text-3xl md:text-4xl font-semibold tracking-tight">
-          A safety app shouldn’t watch you
+          What Pulse stores about you
         </h2>
         <ul className="mt-8 space-y-3 text-left">
           {PRIVACY_POINTS.map((p) => (
@@ -469,16 +469,16 @@ function ClosingCta({ returning }: { returning: boolean }) {
   return (
     <section className="max-w-3xl mx-auto px-5 py-20 md:py-28 text-center">
       <h2 className="font-display text-3xl md:text-4xl font-semibold tracking-tight">
-        Set it up today. Hope you never need it.
+        Set it up in a minute
       </h2>
       <p className="mt-4 text-muted-foreground">
-        One contact, one button, one minute of setup.
+        Add a contact and tap “I’m OK” when you’re due.
       </p>
       <Link
         to="/app"
         className="mt-9 inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-primary text-primary-foreground font-medium shadow-[var(--shadow-pulse)] hover:bg-primary/90 active:scale-[0.98] transition"
       >
-        {returning ? "Open my check-in" : "Set up my safety net"}
+        {returning ? "Open my check-in" : "Set up Pulse"}
         <ChevronRight className="w-4 h-4" />
       </Link>
     </section>
