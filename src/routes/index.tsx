@@ -345,10 +345,10 @@ function Comparison() {
     <section className="max-w-4xl mx-auto px-5 py-20 md:py-24">
       <div className="text-center max-w-xl mx-auto">
         <h2 className="font-display text-3xl md:text-4xl font-semibold tracking-tight">
-          How Pulse compares
+          Who Pulse is for — and who it isn’t
         </h2>
         <p className="mt-4 text-muted-foreground">
-          Pulse and Snug take different approaches to staying in touch. Compare their published plans below. Pulse is free, with no sign-up or GPS tracking.
+          No check-in app suits everyone. Here’s what Pulse needs from you, and when you should choose something else.
         </p>
       </div>
       <CompetitorComparison />

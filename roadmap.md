@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Replace the thin Snug table on the homepage and Demumu-alternative page with shared “Who Pulse is for / not for” guidance (phone-sized browser verified; awaits publication)
 - [x] Remove SMS setup and unfinished service mentions, disable legacy SMS sending, unify “I’m OK,” strengthen email copy while retaining disclaimers, and drop the unverified Demumu column (phone/desktop demo and pages verified; 90 tests passed; awaits publication)
 - [x] Audit token storage/limits and anonymous reads; fix Settings server-side deletion, extend fingerprint-only custom limiter, schedule six-month inactivity cleanup daily, and verify contact opt-outs (90 tests passed; real synthetic record deleted through Settings and old token rejected; app changes await publication)
 - [x] Show prominent unconfirmed-contact and bounced-email warnings on the daily screen; confirmation resend verified without real email, bounce tracking and consent read-back verified on phone/desktop; 72 tests passed; awaits publication

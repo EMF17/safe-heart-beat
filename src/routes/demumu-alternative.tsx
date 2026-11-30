@@ -44,8 +44,8 @@ function Page() {
           <p className="mt-5 text-muted-foreground leading-relaxed">
             Looking at check-in services for living alone? Pulse Safety Check-in is free,
             works in a browser, and requires no sign-up or GPS tracking. We haven’t independently
-            tested Demumu, so we don’t compare its current features. Below is what Pulse offers
-            and how its published features compare with Snug.
+            tested Demumu, so we don’t compare its current features. Instead, here’s who Pulse
+            suits and when a different safety arrangement would be better.
           </p>
         </section>
 
@@ -60,7 +60,7 @@ function Page() {
         </section>
 
         <section>
-          <h2 className="font-display text-2xl font-semibold">Pulse and Snug</h2>
+          <h2 className="font-display text-2xl font-semibold">Who Pulse is for — and who it isn’t</h2>
           <CompetitorComparison />
         </section>
 
