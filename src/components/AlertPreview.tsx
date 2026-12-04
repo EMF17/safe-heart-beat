@@ -3,7 +3,10 @@ import { Check, Mail } from "lucide-react";
 /** Static illustration: the daily screen on a phone and the email a contact receives. Nothing is sent. */
 export function AlertPreview() {
   return (
-    <div className="mt-14 grid gap-6 md:grid-cols-[auto_minmax(0,1fr)] items-center text-left max-w-4xl mx-auto">
+    <section aria-labelledby="contact-receives" className="mt-16 max-w-4xl mx-auto">
+      <h2 id="contact-receives" className="font-display text-2xl md:text-3xl font-semibold tracking-tight">What your contact receives</h2>
+      <p className="mt-2 text-muted-foreground">A sample of the email sent after two missed check-ins.</p>
+    <div className="mt-8 grid gap-6 md:grid-cols-[auto_minmax(0,1fr)] items-center text-left max-w-4xl mx-auto">
       <figure className="mx-auto">
         <div className="w-[230px] rounded-[2.5rem] border-[10px] border-foreground/90 bg-background shadow-[var(--shadow-soft)] overflow-hidden">
           <div className="h-5 flex justify-center pt-1.5">
@@ -36,11 +39,13 @@ export function AlertPreview() {
               <p className="mt-2">📍 Region: Hong Kong</p>
               <p className="mt-1 flex justify-between font-medium"><span>Emergency</span><span>999</span></p>
             </div>
-            <p className="text-xs text-muted-foreground">No location tracking. This is an automated safety alert from Pulse. · Stop Pulse emails to this address</p>
+            <p className="text-xs text-muted-foreground">No location tracking. This is an automated safety alert from Pulse.</p>
+            <p className="text-xs"><span className="text-primary underline underline-offset-2">Stop alerts about me</span></p>
           </div>
         </div>
         <figcaption className="mt-3 text-center text-xs text-muted-foreground">What your contact receives (sample)</figcaption>
       </figure>
     </div>
+    </section>
   );
 }

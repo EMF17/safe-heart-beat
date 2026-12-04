@@ -12,10 +12,12 @@ import {
   Lock,
   HeartPulse,
   Smartphone,
+  Check,
 } from "lucide-react";
 import { HomeTourDemo } from "@/components/HomeTourDemo";
 import { Button } from "@/components/ui/button";
 import { AlertPreview } from "@/components/AlertPreview";
+import { ShareWithParent } from "@/components/ShareWithParent";
 import { CompetitorComparison } from "@/components/CompetitorComparison";
 
 export const Route = createFileRoute("/")({
@@ -138,13 +140,7 @@ function Hero({ returning }: { returning: boolean }) {
         </h1>
 
         <p className="mt-6 text-base md:text-lg text-muted-foreground max-w-xl mx-auto leading-relaxed">
-          Pulse is a daily “I’m OK” button for people who live alone. Our
-          server checks every hour and emails your contact, even if your phone is off.
-        </p>
-
-        <p className="mt-4 text-sm text-muted-foreground max-w-xl mx-auto">
-          Not an emergency service, and email delivery can't be guaranteed.{" "}
-          <Link to="/how-alerts-work" className="font-medium text-primary hover:underline">How alerts work</Link>
+          A free, two-second “I’m OK” for people who live alone. No account. No tracking.
         </p>
 
         <div className="mt-9 flex flex-col sm:flex-row gap-3 justify-center items-center">
@@ -163,15 +159,45 @@ function Hero({ returning }: { returning: boolean }) {
           </a>
         </div>
 
-        <p className="mt-5 text-xs text-muted-foreground">
-          Takes about 60 seconds to set up.
+        <div className="mt-3 flex justify-center">
+          <ShareWithParent />
+        </div>
+
+        <p className="mt-5 text-sm text-muted-foreground">
+          Not an emergency service, and email delivery isn't guaranteed.{" "}
+          <Link to="/how-alerts-work" className="font-medium text-primary underline underline-offset-2">How alerts work</Link>
         </p>
+
+        <WhoItsFor />
 
         <AlertPreview />
 
         <HomeTourDemo />
       </div>
     </section>
+  );
+}
+
+const WHO_ITS_FOR = [
+  "People who live alone",
+  "Parents with grown-up kids far away",
+  "Solo travellers and night-shift workers",
+  "Anyone who wants a quiet check-in",
+];
+
+function WhoItsFor() {
+  return (
+    <div className="mt-12">
+      <h2 className="font-display text-xl font-semibold">Who it’s for</h2>
+      <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 text-left">
+        {WHO_ITS_FOR.map((w) => (
+          <li key={w} className="flex items-center gap-3 rounded-2xl border border-border/70 bg-card px-4 py-4 font-medium">
+            <Check className="w-5 h-5 shrink-0 text-primary" />
+            <span className="min-w-0">{w}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -412,19 +438,16 @@ function Faq() {
 
 const PRIVACY_POINTS = [
   {
-    title: "What's stored",
-    summary: "Saving a contact creates an online safety record. It's required for alerts, not an optional backup.",
-    more: "The record holds your contact's name and email, your optional name, your latest check-in time, up to 500 check-ins, your check-in interval, pause dates and region code. These are personal data, even under a random record ID. A copy is also kept on your device. Sync Codes and passkeys are optional ways to restore this record on a new phone. Pulse does not use GPS or read your address book, and counts visits without cookies.",
+    title: "We store",
+    body: "Your contact's name and email, your check-in times, your check-in interval and any pause dates. This online record is needed so alerts can go out when your phone is off.",
   },
   {
-    title: "Who sees it",
-    summary: "Only your confirmed contact, and only Pulse's fixed alert message.",
-    more: "Alert emails are sent through Resend to the confirmed contact saved in your record. The optional checklist sends your description and region to Lovable AI only with your explicit consent. QR scanning stays on your device; no camera images are saved.",
+    title: "We never use",
+    body: "GPS, your address book, ads or cookies. We don't sell your data. Your contact only ever gets Pulse's fixed alert message.",
   },
   {
-    title: "How to delete it",
-    summary: "Delete your safety record any time in Settings. Records with no check-in for six months are deleted automatically.",
-    more: "Deleting removes your online safety record, check-in history and alert records, then clears the copy on your device.",
+    title: "You decide",
+    body: "Delete everything any time in Settings. Records with no check-in for six months are deleted automatically. The AI checklist only runs if you tick the consent box.",
   },
 ];
 
@@ -436,28 +459,21 @@ function PrivacySection() {
           <Lock className="w-5 h-5" />
         </div>
         <h2 className="mt-5 font-display text-3xl md:text-4xl font-semibold tracking-tight">
-          What Pulse stores about you
+          Your data
         </h2>
         <ul className="mt-8 space-y-3 text-left">
           {PRIVACY_POINTS.map((p) => (
             <li key={p.title} className="rounded-2xl border border-border/60 bg-card p-5">
-              <p className="font-medium">{p.title}</p>
-              <p className="mt-1 text-sm text-muted-foreground leading-relaxed">{p.summary}</p>
-              <details className="group mt-2">
-                <summary className="cursor-pointer list-none text-sm font-medium text-primary inline-flex items-center gap-1">
-                  Read more
-                  <ChevronRight className="w-4 h-4 transition group-open:rotate-90" />
-                </summary>
-                <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{p.more}</p>
-              </details>
+              <p className="font-semibold">{p.title}</p>
+              <p className="mt-1 text-foreground/80 leading-relaxed">{p.body}</p>
             </li>
           ))}
         </ul>
         <Link
           to="/privacy-policy"
-          className="mt-7 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+          className="mt-7 inline-flex items-center gap-1.5 min-h-11 font-medium text-primary underline underline-offset-2"
         >
-          Read the privacy policy
+          Read the full privacy policy
           <ChevronRight className="w-4 h-4" />
         </Link>
       </div>
