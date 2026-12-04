@@ -39,9 +39,12 @@ export const Route = createFileRoute("/api/public/webhooks/resend")({
             .eq("provider_message_id", messageId);
           if (deliveryError) return Response.json({ error: "Unable to record email delivery" }, { status: 503 });
         }
-        if (status === "complained" && Array.isArray(event.data?.to)) {
+        // Complaints and hard bounces put the address on the global suppression list.
+        const bounceType = String((event.data as { bounce?: { type?: unknown } } | undefined)?.bounce?.type ?? "").toLowerCase();
+        const hardBounce = status === "bounced" && bounceType !== "transient" && bounceType !== "undetermined";
+        if ((status === "complained" || hardBounce) && Array.isArray(event.data?.to)) {
           const { suppress } = await import("@/lib/email-suppression.server");
-          for (const to of event.data.to.slice(0, 5)) if (typeof to === "string") await suppress(to, "complaint");
+          for (const to of event.data.to.slice(0, 5)) if (typeof to === "string") await suppress(to, status === "complained" ? "complaint" : "bounce");
         }
         console.log(JSON.stringify({ event: "resend_webhook", type, messageId }));
         return Response.json({ ok: true, ...(dup ? { duplicate: true } : {}) });

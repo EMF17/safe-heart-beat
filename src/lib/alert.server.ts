@@ -16,7 +16,7 @@ export async function sendAccountAlert(
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
           const { data: account, error: accErr } = await supabaseAdmin
             .from("pulse_accounts")
-            .select("contact_email, contact_name, contact_phone, last_checkin, created_at, country_code, contact_confirmed_email, info_card, info_card_consent_at")
+            .select("contact_email, contact_name, contact_phone, last_checkin, created_at, country_code, contact_confirmed_email, contact_opted_out_email, info_card, info_card_consent_at")
             .eq("id", accountId)
             .single();
           if (accErr || !account) {
@@ -52,6 +52,10 @@ export async function sendAccountAlert(
           const { isSuppressed, unsubscribeUrl } = await import("@/lib/email-suppression.server");
           if (await isSuppressed(contactEmail)) {
             return Response.json({ error: "This contact has asked not to receive Pulse emails." }, { status: 403 });
+          }
+          const { isContactOptedOut } = await import("@/lib/stop-alerts");
+          if (isContactOptedOut(account)) {
+            return Response.json({ error: "Your contact stopped alerts about you.", optedOut: true }, { status: 403 });
           }
           const likeEmail = contactEmail.replace(/[\\%_]/g, (c) => `\\${c}`);
           const { data: sameRecipient } = await supabaseAdmin
@@ -143,9 +147,11 @@ export async function sendAccountAlert(
     </div>`;
           }
 
+          const { stopAlertsUrl } = await import("@/lib/stop-alerts.server");
+          const stopUrl = await stopAlertsUrl(accountId, contactEmail);
           const footerText =
             "\n\nNo location tracking. No automatic 911. This is an automated safety alert from Pulse." +
-            `\nDon't want Pulse emails? ${unsubscribeUrl(contactEmail)}`;
+            `\nStop alerts about me: ${stopUrl}`;
           const bodyText = `${introText}${emergencyText}${footerText}`;
 
           const html = `<div style="font-family:-apple-system,Segoe UI,Roboto,sans-serif;font-size:15px;line-height:1.55;color:#1a1a1a;max-width:560px">
@@ -153,7 +159,7 @@ export async function sendAccountAlert(
     <p style="margin:0 0 8px">${escapeHtml(introText)}</p>
     ${emergencyHtml}
     <p style="margin:16px 0 0;font-size:13px;color:#666">No location tracking. No automatic 911. This is an automated safety alert from Pulse.</p>
-    <p style="margin:24px 0 0;font-size:12px;color:#888">Pulse Safety · pulse-checkin.app · <a href="${escapeHtml(unsubscribeUrl(contactEmail))}" style="color:#888">Stop Pulse emails to this address</a></p>
+    <p style="margin:24px 0 0;font-size:12px;color:#888">Pulse Safety · pulse-checkin.app · <a href="${escapeHtml(stopUrl)}" style="color:#888">Stop alerts about me</a></p>
   </div>`;
 
           const { sendSms, smsConfigured } = await import("@/lib/sms.server");

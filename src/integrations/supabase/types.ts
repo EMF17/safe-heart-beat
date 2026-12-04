@@ -114,6 +114,9 @@ export type Database = {
           contact_confirmed_email: string | null
           contact_email: string
           contact_name: string
+          contact_opted_out_at: string | null
+          contact_opted_out_email: string | null
+          contact_optout_notified_at: string | null
           contact_phone: string | null
           country_code: string | null
           created_at: string
@@ -142,6 +145,9 @@ export type Database = {
           contact_confirmed_email?: string | null
           contact_email: string
           contact_name?: string
+          contact_opted_out_at?: string | null
+          contact_opted_out_email?: string | null
+          contact_optout_notified_at?: string | null
           contact_phone?: string | null
           country_code?: string | null
           created_at?: string
@@ -169,6 +175,9 @@ export type Database = {
           contact_confirmed_email?: string | null
           contact_email?: string
           contact_name?: string
+          contact_opted_out_at?: string | null
+          contact_opted_out_email?: string | null
+          contact_optout_notified_at?: string | null
           contact_phone?: string | null
           country_code?: string | null
           created_at?: string
@@ -418,6 +427,39 @@ export type Database = {
         }
         Relationships: []
       }
+      pulse_misuse_reports: {
+        Row: {
+          account_id: string | null
+          created_at: string
+          details: string
+          id: string
+          reporter_email: string
+        }
+        ComputedFields: never
+        Insert: {
+          account_id?: string | null
+          created_at?: string
+          details?: string
+          id?: string
+          reporter_email: string
+        }
+        Update: {
+          account_id?: string | null
+          created_at?: string
+          details?: string
+          id?: string
+          reporter_email?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pulse_misuse_reports_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "pulse_accounts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       pulse_passkeys: {
         Row: {
           account_id: string
@@ -475,6 +517,39 @@ export type Database = {
           window_start?: string
         }
         Relationships: []
+      }
+      pulse_stop_tokens: {
+        Row: {
+          account_id: string
+          created_at: string
+          email_lower: string
+          token_hash: string
+          used_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          account_id: string
+          created_at?: string
+          email_lower: string
+          token_hash: string
+          used_at?: string | null
+        }
+        Update: {
+          account_id?: string
+          created_at?: string
+          email_lower?: string
+          token_hash?: string
+          used_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pulse_stop_tokens_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "pulse_accounts"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       suppressed_emails: {
         Row: {

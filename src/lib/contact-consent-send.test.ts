@@ -15,6 +15,7 @@ vi.mock("@/integrations/supabase/client.server", () => ({ supabaseAdmin: {
   },
 } }));
 vi.mock("@/lib/email-suppression.server", () => ({ isSuppressed: async () => false, unsubscribeUrl: () => "https://pulse-checkin.app/test-unsubscribe" }));
+vi.mock("@/lib/stop-alerts.server", () => ({ stopAlertsUrl: async () => "https://pulse-checkin.app/stop-alerts?t=test" }));
 import { sendConsentRequest } from "./contact-consent.server";
 beforeEach(() => {
   vi.clearAllMocks();

@@ -67,15 +67,16 @@ export function ContactProtectionNotice({ token, email, name }: { token: string 
     finally { setBusy(false); }
   }
 
-  if (status?.confirmed && !status.bounced && !status.blocked && !unavailable) return null;
-  const waiting = status && !status.confirmed && !status.bounced && !status.blocked && !unavailable;
+  if (status?.confirmed && !status.bounced && !status.blocked && !status.optedOut && !unavailable) return null;
+  const waiting = status && !status.confirmed && !status.bounced && !status.blocked && !status.optedOut && !unavailable;
   const canResend = Boolean(waiting && activeToken && (!status.resendAt || Date.parse(status.resendAt) <= now));
   return <section role="alert" aria-label="Contact protection" className="mb-5 w-full border-y border-destructive/40 py-4 text-left">
     <div className="flex items-start gap-3">
       <AlertTriangle className="mt-0.5 size-5 shrink-0 text-destructive" aria-hidden="true" />
       <div className="min-w-0 flex-1 space-y-2">
         <p className="font-semibold text-destructive break-words">
-          {status?.bounced ? "Not protected: your contact’s email bounced."
+          {status?.optedOut ? `Not protected: ${name.trim() || "your contact"} stopped alerts`
+            : status?.bounced ? "Not protected: your contact’s email bounced."
             : status?.blocked ? "Not protected: your contact has stopped Pulse emails."
             : waiting ? `Not protected yet: waiting for ${name.trim() || "your contact"} to confirm`
             : unavailable ? "Protection status unavailable — do not assume alerts are ready."
@@ -83,7 +84,8 @@ export function ContactProtectionNotice({ token, email, name }: { token: string 
             : "Checking your contact’s confirmation…"}
         </p>
         <p className="text-sm text-muted-foreground">
-          {status?.bounced ? "Check the address or choose another contact. Email alerts may not reach this contact."
+          {status?.optedOut ? "They chose to stop Pulse emails about you, so nobody will be alerted. Add another contact."
+            : status?.bounced ? "Check the address or choose another contact. Email alerts may not reach this contact."
             : waiting ? "No alerts will be sent until your contact confirms."
             : "Check your saved contact and connection before relying on alerts."}
         </p>
@@ -94,7 +96,7 @@ export function ContactProtectionNotice({ token, email, name }: { token: string 
           </Button>
           {!canResend && status.resendAt && <p className="text-xs text-muted-foreground">You can resend after {new Date(status.resendAt).toLocaleString()}. One request per address every 24 hours.</p>}
         </>}
-        {(status?.bounced || status?.blocked || unavailable) && <Button asChild variant="outline"><Link to="/emergency-contact">Check contact details</Link></Button>}
+        {(status?.optedOut || status?.bounced || status?.blocked || unavailable) && <Button asChild variant="outline"><Link to="/emergency-contact">{status?.optedOut ? "Add another contact" : "Check contact details"}</Link></Button>}
         {message && <p role="status" className="text-sm">{message}</p>}
       </div>
     </div>

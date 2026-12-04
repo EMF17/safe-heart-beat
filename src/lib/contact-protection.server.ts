@@ -1,10 +1,11 @@
+import { isContactOptedOut } from "./stop-alerts";
 import { isContactConfirmed } from "./contact-consent.server";
 import { confirmationResendAt, latestContactEmailBounced } from "./contact-protection";
 
 export async function readContactProtection(accountId: string) {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const { data: account, error } = await supabaseAdmin.from("pulse_accounts")
-    .select("contact_email, contact_confirmed_email, contact_confirm_sent_at").eq("id", accountId).maybeSingle();
+    .select("contact_email, contact_confirmed_email, contact_confirm_sent_at, contact_opted_out_email").eq("id", accountId).maybeSingle();
   if (error || !account) throw new Error("Unable to check saved contact");
   const email = account.contact_email.trim().toLowerCase();
   const [requests, alerts] = await Promise.all([
@@ -21,6 +22,7 @@ export async function readContactProtection(accountId: string) {
     email, confirmed: isContactConfirmed(account),
     bounced: latestContactEmailBounced([...(requests.data ?? []), ...(alerts.data ?? [])]),
     blocked: await isSuppressed(email),
+    optedOut: isContactOptedOut(account),
     requestSentAt: account.contact_confirm_sent_at,
     resendAt: confirmationResendAt(account.contact_confirm_sent_at),
   };

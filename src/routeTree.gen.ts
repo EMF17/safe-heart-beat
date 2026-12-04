@@ -16,6 +16,7 @@ import { Route as HowAlertsWorkRouteImport } from './routes/how-alerts-work'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as StatusRouteImport } from './routes/status'
+import { Route as StopAlertsRouteImport } from './routes/stop-alerts'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ZhHkRouteImport } from './routes/zh-hk'
 import { Route as AppAppRouteImport } from './routes/_app.app'
@@ -72,6 +73,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
 const StatusRoute = StatusRouteImport.update({
   id: '/status',
   path: '/status',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StopAlertsRoute = StopAlertsRouteImport.update({
+  id: '/stop-alerts',
+  path: '/stop-alerts',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TermsRoute = TermsRouteImport.update({
@@ -199,6 +205,7 @@ export interface FileRoutesByFullPath {
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/status': typeof StatusRoute
+  '/stop-alerts': typeof StopAlertsRoute
   '/terms': typeof TermsRoute
   '/zh-hk': typeof ZhHkRoute
   '/app': typeof AppAppRoute
@@ -230,6 +237,7 @@ export interface FileRoutesByTo {
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/status': typeof StatusRoute
+  '/stop-alerts': typeof StopAlertsRoute
   '/terms': typeof TermsRoute
   '/zh-hk': typeof ZhHkRoute
   '/app': typeof AppAppRoute
@@ -263,6 +271,7 @@ export interface FileRoutesById {
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/status': typeof StatusRoute
+  '/stop-alerts': typeof StopAlertsRoute
   '/terms': typeof TermsRoute
   '/zh-hk': typeof ZhHkRoute
   '/_app/app': typeof AppAppRoute
@@ -296,6 +305,7 @@ export interface FileRouteTypes {
     | '/privacy-policy'
     | '/sitemap.xml'
     | '/status'
+    | '/stop-alerts'
     | '/terms'
     | '/zh-hk'
     | '/app'
@@ -327,6 +337,7 @@ export interface FileRouteTypes {
     | '/privacy-policy'
     | '/sitemap.xml'
     | '/status'
+    | '/stop-alerts'
     | '/terms'
     | '/zh-hk'
     | '/app'
@@ -359,6 +370,7 @@ export interface FileRouteTypes {
     | '/privacy-policy'
     | '/sitemap.xml'
     | '/status'
+    | '/stop-alerts'
     | '/terms'
     | '/zh-hk'
     | '/_app/app'
@@ -392,6 +404,7 @@ export interface RootRouteChildren {
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   StatusRoute: typeof StatusRoute
+  StopAlertsRoute: typeof StopAlertsRoute
   TermsRoute: typeof TermsRoute
   ZhHkRoute: typeof ZhHkRoute
   ApiContactConfirmRoute: typeof ApiContactConfirmRoute
@@ -460,6 +473,13 @@ declare module '@tanstack/react-router' {
       path: '/status'
       fullPath: '/status'
       preLoaderRoute: typeof StatusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/stop-alerts': {
+      id: '/stop-alerts'
+      path: '/stop-alerts'
+      fullPath: '/stop-alerts'
+      preLoaderRoute: typeof StopAlertsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/terms': {
@@ -654,6 +674,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   StatusRoute: StatusRoute,
+  StopAlertsRoute: StopAlertsRoute,
   TermsRoute: TermsRoute,
   ZhHkRoute: ZhHkRoute,
   ApiContactConfirmRoute: ApiContactConfirmRoute,

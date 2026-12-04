@@ -3,6 +3,7 @@ export interface ContactProtection {
   confirmed: boolean;
   bounced: boolean;
   blocked: boolean;
+  optedOut?: boolean;
   requestSentAt: string | null;
   resendAt: string | null;
 }
