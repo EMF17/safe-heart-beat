@@ -25,6 +25,7 @@ export type Database = {
           status: string
           template_name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error_message?: string | null
@@ -57,6 +58,7 @@ export type Database = {
           transactional_email_ttl_minutes: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           auth_email_ttl_minutes?: number
           batch_size?: number
@@ -85,6 +87,7 @@ export type Database = {
           token: string
           used_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -105,7 +108,7 @@ export type Database = {
         Row: {
           alert_state: string
           alert_state_changed_at: string | null
-          checkins: Json
+          checkins: NonNullable<Json>
           contact_confirm_sent_at: string | null
           contact_confirmed_at: string | null
           contact_confirmed_email: string | null
@@ -129,10 +132,11 @@ export type Database = {
           updated_at: string
           user_name: string
         }
+        ComputedFields: never
         Insert: {
           alert_state?: string
           alert_state_changed_at?: string | null
-          checkins?: Json
+          checkins?: NonNullable<Json>
           contact_confirm_sent_at?: string | null
           contact_confirmed_at?: string | null
           contact_confirmed_email?: string | null
@@ -159,7 +163,7 @@ export type Database = {
         Update: {
           alert_state?: string
           alert_state_changed_at?: string | null
-          checkins?: Json
+          checkins?: NonNullable<Json>
           contact_confirm_sent_at?: string | null
           contact_confirmed_at?: string | null
           contact_confirmed_email?: string | null
@@ -202,6 +206,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           account_id: string
           attempts?: number
@@ -255,6 +260,7 @@ export type Database = {
           origin: string
           rp_id: string
         }
+        ComputedFields: never
         Insert: {
           account_id?: string | null
           challenge: string
@@ -294,6 +300,7 @@ export type Database = {
           recipient_email: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           account_id: string
           created_at?: string
@@ -328,6 +335,7 @@ export type Database = {
           last_started_at: string | null
           last_watchdog_alert_at: string | null
         }
+        ComputedFields: never
         Insert: {
           job: string
           last_finished_at?: string | null
@@ -351,6 +359,7 @@ export type Database = {
           provider_message_id: string | null
           received_at: string
         }
+        ComputedFields: never
         Insert: {
           event_id: string
           event_type: string
@@ -371,6 +380,7 @@ export type Database = {
           email_lower: string
           reason: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email_lower: string
@@ -391,6 +401,7 @@ export type Database = {
           provider_message_id: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           account_id: string
           created_at?: string
@@ -417,6 +428,7 @@ export type Database = {
           public_key: string
           transports: string[]
         }
+        ComputedFields: never
         Insert: {
           account_id: string
           counter?: number
@@ -451,6 +463,7 @@ export type Database = {
           hits: number
           window_start: string
         }
+        ComputedFields: never
         Insert: {
           bucket: string
           hits?: number
@@ -471,6 +484,7 @@ export type Database = {
           metadata: Json | null
           reason: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -496,7 +510,10 @@ export type Database = {
         Args: { message_id: number; queue_name: string }
         Returns: boolean
       }
-      email_queue_dispatch: { Args: never; Returns: undefined }
+      email_queue_dispatch: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       enqueue_email: {
         Args: { payload: Json; queue_name: string }
         Returns: number
@@ -510,8 +527,14 @@ export type Database = {
         }
         Returns: number
       }
-      pulse_advance_alert_states: { Args: never; Returns: number }
-      pulse_cleanup_inactive_accounts: { Args: never; Returns: number }
+      pulse_advance_alert_states: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
+      pulse_cleanup_inactive_accounts: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       pulse_delete_account: { Args: { _account_id: string }; Returns: boolean }
       pulse_grace_due_accounts: {
         Args: { _limit?: number }
