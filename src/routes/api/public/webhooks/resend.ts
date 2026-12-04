@@ -46,6 +46,10 @@ export const Route = createFileRoute("/api/public/webhooks/resend")({
           const { suppress } = await import("@/lib/email-suppression.server");
           for (const to of event.data.to.slice(0, 5)) if (typeof to === "string") await suppress(to, status === "complained" ? "complaint" : "bounce");
         }
+        if (status === "bounced" && messageId && !dup) {
+          const { notifyOwnerOfBounce } = await import("@/lib/stop-alerts.server");
+          try { await notifyOwnerOfBounce(messageId); } catch (e) { console.error("Bounce notice failed", e instanceof Error ? e.message : e); }
+        }
         console.log(JSON.stringify({ event: "resend_webhook", type, messageId }));
         return Response.json({ ok: true, ...(dup ? { duplicate: true } : {}) });
       },

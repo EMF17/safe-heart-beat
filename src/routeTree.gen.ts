@@ -34,6 +34,7 @@ import { Route as ApiPublicConfirmContactRouteImport } from './routes/api/public
 import { Route as ApiPublicConfirmOwnerRouteImport } from './routes/api/public/confirm-owner'
 import { Route as ApiPublicHealthRouteImport } from './routes/api/public/health'
 import { Route as ApiPublicUnsubscribeRouteImport } from './routes/api/public/unsubscribe'
+import { Route as ApiPublicCronContactRemindersRouteImport } from './routes/api/public/cron/contact-reminders'
 import { Route as ApiPublicCronOverdueAlertsRouteImport } from './routes/api/public/cron/overdue-alerts'
 import { Route as ApiPublicCronWatchdogRouteImport } from './routes/api/public/cron/watchdog'
 import { Route as ApiPublicWebhooksResendRouteImport } from './routes/api/public/webhooks/resend'
@@ -165,6 +166,12 @@ const ApiPublicUnsubscribeRoute = ApiPublicUnsubscribeRouteImport.update({
   path: '/api/public/unsubscribe',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicCronContactRemindersRoute =
+  ApiPublicCronContactRemindersRouteImport.update({
+    id: '/api/public/cron/contact-reminders',
+    path: '/api/public/cron/contact-reminders',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicCronOverdueAlertsRoute =
   ApiPublicCronOverdueAlertsRouteImport.update({
     id: '/api/public/cron/overdue-alerts',
@@ -223,6 +230,7 @@ export interface FileRoutesByFullPath {
   '/api/public/confirm-owner': typeof ApiPublicConfirmOwnerRoute
   '/api/public/health': typeof ApiPublicHealthRoute
   '/api/public/unsubscribe': typeof ApiPublicUnsubscribeRoute
+  '/api/public/cron/contact-reminders': typeof ApiPublicCronContactRemindersRoute
   '/api/public/cron/overdue-alerts': typeof ApiPublicCronOverdueAlertsRoute
   '/api/public/cron/watchdog': typeof ApiPublicCronWatchdogRoute
   '/api/public/webhooks/resend': typeof ApiPublicWebhooksResendRoute
@@ -255,6 +263,7 @@ export interface FileRoutesByTo {
   '/api/public/confirm-owner': typeof ApiPublicConfirmOwnerRoute
   '/api/public/health': typeof ApiPublicHealthRoute
   '/api/public/unsubscribe': typeof ApiPublicUnsubscribeRoute
+  '/api/public/cron/contact-reminders': typeof ApiPublicCronContactRemindersRoute
   '/api/public/cron/overdue-alerts': typeof ApiPublicCronOverdueAlertsRoute
   '/api/public/cron/watchdog': typeof ApiPublicCronWatchdogRoute
   '/api/public/webhooks/resend': typeof ApiPublicWebhooksResendRoute
@@ -289,6 +298,7 @@ export interface FileRoutesById {
   '/api/public/confirm-owner': typeof ApiPublicConfirmOwnerRoute
   '/api/public/health': typeof ApiPublicHealthRoute
   '/api/public/unsubscribe': typeof ApiPublicUnsubscribeRoute
+  '/api/public/cron/contact-reminders': typeof ApiPublicCronContactRemindersRoute
   '/api/public/cron/overdue-alerts': typeof ApiPublicCronOverdueAlertsRoute
   '/api/public/cron/watchdog': typeof ApiPublicCronWatchdogRoute
   '/api/public/webhooks/resend': typeof ApiPublicWebhooksResendRoute
@@ -323,6 +333,7 @@ export interface FileRouteTypes {
     | '/api/public/confirm-owner'
     | '/api/public/health'
     | '/api/public/unsubscribe'
+    | '/api/public/cron/contact-reminders'
     | '/api/public/cron/overdue-alerts'
     | '/api/public/cron/watchdog'
     | '/api/public/webhooks/resend'
@@ -355,6 +366,7 @@ export interface FileRouteTypes {
     | '/api/public/confirm-owner'
     | '/api/public/health'
     | '/api/public/unsubscribe'
+    | '/api/public/cron/contact-reminders'
     | '/api/public/cron/overdue-alerts'
     | '/api/public/cron/watchdog'
     | '/api/public/webhooks/resend'
@@ -388,6 +400,7 @@ export interface FileRouteTypes {
     | '/api/public/confirm-owner'
     | '/api/public/health'
     | '/api/public/unsubscribe'
+    | '/api/public/cron/contact-reminders'
     | '/api/public/cron/overdue-alerts'
     | '/api/public/cron/watchdog'
     | '/api/public/webhooks/resend'
@@ -416,6 +429,7 @@ export interface RootRouteChildren {
   ApiPublicConfirmOwnerRoute: typeof ApiPublicConfirmOwnerRoute
   ApiPublicHealthRoute: typeof ApiPublicHealthRoute
   ApiPublicUnsubscribeRoute: typeof ApiPublicUnsubscribeRoute
+  ApiPublicCronContactRemindersRoute: typeof ApiPublicCronContactRemindersRoute
   ApiPublicCronOverdueAlertsRoute: typeof ApiPublicCronOverdueAlertsRoute
   ApiPublicCronWatchdogRoute: typeof ApiPublicCronWatchdogRoute
   ApiPublicWebhooksResendRoute: typeof ApiPublicWebhooksResendRoute
@@ -601,6 +615,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicUnsubscribeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/cron/contact-reminders': {
+      id: '/api/public/cron/contact-reminders'
+      path: '/api/public/cron/contact-reminders'
+      fullPath: '/api/public/cron/contact-reminders'
+      preLoaderRoute: typeof ApiPublicCronContactRemindersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/cron/overdue-alerts': {
       id: '/api/public/cron/overdue-alerts'
       path: '/api/public/cron/overdue-alerts'
@@ -686,6 +707,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicConfirmOwnerRoute: ApiPublicConfirmOwnerRoute,
   ApiPublicHealthRoute: ApiPublicHealthRoute,
   ApiPublicUnsubscribeRoute: ApiPublicUnsubscribeRoute,
+  ApiPublicCronContactRemindersRoute: ApiPublicCronContactRemindersRoute,
   ApiPublicCronOverdueAlertsRoute: ApiPublicCronOverdueAlertsRoute,
   ApiPublicCronWatchdogRoute: ApiPublicCronWatchdogRoute,
   ApiPublicWebhooksResendRoute: ApiPublicWebhooksResendRoute,

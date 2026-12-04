@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { AlertTriangle, LoaderCircle, Mail } from "lucide-react";
+import { AlertTriangle, Clock, LoaderCircle, Mail, MailX, PauseCircle, ShieldCheck, UserX } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import type { ContactProtection } from "@/lib/contact-protection";
+import { protectionState, type ContactProtection, type ProtectionState } from "@/lib/contact-protection";
 
 export function ContactProtectionNotice({ token, email, name }: { token: string | null; email: string; name: string }) {
   const [snapshot, setSnapshot] = useState<{ token: string; data: ContactProtection } | null>(null);
@@ -67,38 +67,43 @@ export function ContactProtectionNotice({ token, email, name }: { token: string 
     finally { setBusy(false); }
   }
 
-  if (status?.confirmed && !status.bounced && !status.blocked && !status.optedOut && !unavailable) return null;
-  const waiting = status && !status.confirmed && !status.bounced && !status.blocked && !status.optedOut && !unavailable;
-  const canResend = Boolean(waiting && activeToken && (!status.resendAt || Date.parse(status.resendAt) <= now));
-  return <section role="alert" aria-label="Contact protection" className="mb-5 w-full border-y border-destructive/40 py-4 text-left">
+  const state = status && !unavailable ? protectionState(status, now || Date.now()) : null;
+  const waiting = state === "awaiting";
+  const canResend = Boolean(waiting && activeToken && status && (!status.resendAt || Date.parse(status.resendAt) <= now));
+  const who = name.trim() || "Your contact";
+  const view = state ? VIEWS[state](who, status?.pausedUntil ?? null) : {
+    Icon: AlertTriangle, tone: "warn" as const,
+    title: unavailable ? "Status unavailable" : !activeToken ? "Not protected yet" : "Checking your protection…",
+    text: unavailable ? "We can't reach Pulse right now, so don't assume alerts are ready." : !activeToken ? "Your online safety record isn't ready yet." : "This takes a moment.",
+  };
+  const toneClass = view.tone === "ok" ? "border-primary/50 bg-primary/5" : view.tone === "calm" ? "border-border bg-muted/50" : "border-destructive/50 bg-destructive/5";
+  const iconClass = view.tone === "ok" ? "text-primary" : view.tone === "calm" ? "text-foreground" : "text-destructive";
+  return <section role="status" aria-label="Protection status" className={`mb-5 w-full rounded-xl border-2 p-4 text-left ${toneClass}`}>
     <div className="flex items-start gap-3">
-      <AlertTriangle className="mt-0.5 size-5 shrink-0 text-destructive" aria-hidden="true" />
-      <div className="min-w-0 flex-1 space-y-2">
-        <p className="font-semibold text-destructive break-words">
-          {status?.optedOut ? `Not protected: ${name.trim() || "your contact"} stopped alerts`
-            : status?.bounced ? "Not protected: your contact’s email bounced."
-            : status?.blocked ? "Not protected: your contact has stopped Pulse emails."
-            : waiting ? `Not protected yet: waiting for ${name.trim() || "your contact"} to confirm`
-            : unavailable ? "Protection status unavailable — do not assume alerts are ready."
-            : !activeToken ? "Not protected yet: your online safety record is not ready."
-            : "Checking your contact’s confirmation…"}
-        </p>
-        <p className="text-sm text-muted-foreground">
-          {status?.optedOut ? "They chose to stop Pulse emails about you, so nobody will be alerted. Add another contact."
-            : status?.bounced ? "Check the address or choose another contact. Email alerts may not reach this contact."
-            : waiting ? "No alerts will be sent until your contact confirms."
-            : "Check your saved contact and connection before relying on alerts."}
-        </p>
-        {waiting && <>
-          <Button variant="outline" onClick={sendConfirmation} disabled={!canResend || busy} className="min-h-11 max-w-full whitespace-normal">
+      <view.Icon className={`mt-0.5 size-7 shrink-0 ${iconClass}`} aria-hidden="true" />
+      <div className="min-w-0 flex-1 space-y-3">
+        <p className="text-lg font-semibold text-foreground break-words">{view.title}</p>
+        <p className="text-base text-foreground/80">{view.text}</p>
+        <div className="grid gap-2 sm:flex sm:flex-wrap">
+          {waiting && <Button size="lg" onClick={sendConfirmation} disabled={!canResend || busy} className="min-h-12 whitespace-normal">
             {busy ? <LoaderCircle className="animate-spin" /> : <Mail />}
-            {busy ? "Sending…" : status.requestSentAt ? "Resend confirmation" : "Send confirmation email"}
-          </Button>
-          {!canResend && status.resendAt && <p className="text-xs text-muted-foreground">You can resend after {new Date(status.resendAt).toLocaleString()}. One request per address every 24 hours.</p>}
-        </>}
-        {(status?.optedOut || status?.bounced || status?.blocked || unavailable) && <Button asChild variant="outline"><Link to="/emergency-contact">{status?.optedOut ? "Add another contact" : "Check contact details"}</Link></Button>}
-        {message && <p role="status" className="text-sm">{message}</p>}
+            {busy ? "Sending…" : status?.requestSentAt ? "Resend confirmation" : "Send confirmation email"}
+          </Button>}
+          {(state === "awaiting" || state === "opted_out" || state === "bounced" || unavailable) && <Button asChild size="lg" variant={waiting ? "outline" : "default"} className="min-h-12 whitespace-normal"><Link to="/emergency-contact">{state === "opted_out" ? "Add another contact" : state === "bounced" ? "Fix contact email" : waiting ? "Change contact" : "Check contact details"}</Link></Button>}
+          {state === "paused" && <Button asChild size="lg" className="min-h-12"><Link to="/settings">Change pause</Link></Button>}
+          {state === "protected" && <Button asChild size="lg" variant="outline" className="min-h-12"><Link to="/settings">Send a test alert</Link></Button>}
+        </div>
+        {waiting && !canResend && status?.resendAt && <p className="text-sm text-foreground/70">You can resend after {new Date(status.resendAt).toLocaleString()}. Pulse also reminds them after 1 day and 3 days.</p>}
+        {message && <p role="status" className="text-base">{message}</p>}
       </div>
     </div>
   </section>;
 }
+
+const VIEWS: Record<ProtectionState, (who: string, pausedUntil: string | null) => { Icon: typeof AlertTriangle; tone: "ok" | "calm" | "warn"; title: string; text: string }> = {
+  protected: (who) => ({ Icon: ShieldCheck, tone: "ok", title: "Protected", text: `${who} has confirmed and will be emailed if you miss two check-ins.` }),
+  awaiting: (who) => ({ Icon: Clock, tone: "warn", title: `Not protected yet: waiting for ${who} to confirm`, text: "No alerts are sent until your contact taps the link in their confirmation email." }),
+  opted_out: (who) => ({ Icon: UserX, tone: "warn", title: `Not protected: ${who} stopped alerts`, text: "They asked Pulse not to email them, so nobody will be alerted. Please add another contact." }),
+  bounced: () => ({ Icon: MailX, tone: "warn", title: "Not protected: your contact's email bounced", text: "Emails to this address aren't arriving, so please check it or choose someone else." }),
+  paused: (_who, until) => ({ Icon: PauseCircle, tone: "calm", title: "Paused", text: `No alerts are sent while you're paused${until ? `, until ${new Date(until).toLocaleString()}` : ""}.` }),
+};

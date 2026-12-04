@@ -103,3 +103,26 @@ export async function performStopAction(token: string, action: StopAction, detai
   await supabaseAdmin.from("pulse_stop_tokens").update({ used_at: new Date().toISOString() }).eq("token_hash", hash(token));
   return { ok: true as const };
 }
+
+/** Tells a self-confirmed owner that their current contact's email bounced (one email per bounced message). */
+export async function notifyOwnerOfBounce(messageId: string) {
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const [req, del] = await Promise.all([
+    supabaseAdmin.from("pulse_contact_requests").select("account_id, recipient_email").eq("provider_message_id", messageId).limit(1),
+    supabaseAdmin.from("pulse_alert_deliveries").select("account_id, recipient_email").eq("provider_message_id", messageId).limit(1),
+  ]);
+  const hit = req.data?.[0] ?? del.data?.[0];
+  if (!hit?.recipient_email) return;
+  const { data: a } = await supabaseAdmin.from("pulse_accounts")
+    .select("owner_email, owner_confirmed_email, contact_email, contact_name").eq("id", hit.account_id).maybeSingle();
+  if (!a || norm(a.contact_email) !== norm(hit.recipient_email)) return;
+  if (!a.owner_email || !a.owner_confirmed_email || norm(a.owner_email) !== norm(a.owner_confirmed_email)) return;
+  const { isSuppressed } = await import("@/lib/email-suppression.server");
+  if (await isSuppressed(a.owner_email)) return;
+  const who = safeContactName(a.contact_name);
+  const contact = who === "Your contact" ? "your safety contact" : who;
+  await send(a.owner_email, `Pulse couldn't reach ${contact}`,
+    `An email to ${contact} bounced, so Pulse can't alert them right now.\n\nPlease check their email address or add another contact: https://pulse-checkin.app/emergency-contact`,
+    `<div style="font-family:-apple-system,Segoe UI,Roboto,sans-serif;font-size:15px;line-height:1.55;max-width:560px"><h2 style="font-size:18px">Pulse couldn't reach ${esc(contact)}</h2><p>An email to them bounced, so <strong>Pulse can't alert them right now.</strong></p><p style="margin:24px 0"><a href="https://pulse-checkin.app/emergency-contact" style="background:#1f4d3a;color:#fff;padding:12px 18px;border-radius:8px;text-decoration:none">Fix contact email</a></p></div>`,
+    `bounce-${messageId}`);
+}
